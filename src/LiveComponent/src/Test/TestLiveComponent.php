@@ -130,6 +130,10 @@ final class TestLiveComponent
 
     public function submitForm(array $formValues, ?string $action = null): self
     {
+        if (null === $action) {
+            trigger_deprecation('symfony/ux-live-component', '2.32', 'Not passing the action name to "submitForm()" is deprecated.');
+        }
+
         $flattenValues = $this->flattenFormValues($formValues);
 
         return $this->request(['updated' => $flattenValues, 'validatedFields' => array_keys($flattenValues)], $action);
